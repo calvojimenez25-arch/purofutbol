@@ -2,19 +2,25 @@
  {
   "id": "hbomax-tnt",
   "nombre": "HBO Max · TNT Sports (oficial)",
+  "grupo": "TNT Sports",
   "logo": null,
   "url": "https://www.hbomax.com/cl/es/sports/tnt-sports",
   "tipo": "iframe",
-  "fallback": null,
-  "externo": true
+  "externo": true,
+  "proxy": false,
+  "vlc": false,
+  "fallback": null
  },
  {
   "id": "demo-hls",
   "nombre": "Señal de prueba HLS",
+  "grupo": "Otros",
   "logo": null,
   "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
   "tipo": "hls",
-  "fallback": null,
-  "externo": false
+  "externo": false,
+  "proxy": false,
+  "vlc": false,
+  "fallback": null
  }
 ]
