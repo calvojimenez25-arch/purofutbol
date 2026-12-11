@@ -1,20 +1,17 @@
 [
- {
-  "id": "hbomax-tnt",
-  "nombre": "HBO Max · TNT Sports (oficial)",
-  "logo": null,
-  "url": "https://www.hbomax.com/cl/es/sports/tnt-sports",
-  "tipo": "iframe",
-  "fallback": null,
-  "externo": true
- },
- {
-  "id": "demo-hls",
-  "nombre": "Señal de prueba HLS",
-  "logo": null,
-  "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
-  "tipo": "hls",
-  "fallback": null,
-  "externo": false
- }
+ {"id":"hbomax","nombre":"HBO Max · TNT Sports (oficial)","grupo":"TNT Sports","url":"https://www.hbomax.com/cl/es/sports/tnt-sports","tipo":"iframe","externo":true,"proxy":false,"vlc":false,"fallback":null},
+ {"id":"tnt-hd","nombre":"TNT Sports Premium HD","grupo":"TNT Sports","url":"http://205.235.6.29:8000/play/a104/index.m3u8","tipo":"hls","externo":false,"proxy":true,"vlc":false,"fallback":"tnt-480"},
+ {"id":"tnt-480","nombre":"TNT Sports 480p","grupo":"TNT Sports","url":"http://209.45.101.130:8040/play/a03s/index.m3u8","tipo":"hls","externo":false,"proxy":true,"vlc":false,"fallback":"tnt-sd"},
+ {"id":"tnt-sd","nombre":"TNT Sports SD","grupo":"TNT Sports","url":"http://195.178.110.110/tntsports/index.m3u8","tipo":"hls","externo":false,"proxy":true,"vlc":false,"fallback":"tnt-ts"},
+ {"id":"tnt-ts","nombre":"TNT Sports Premium (TS)","grupo":"TNT Sports","url":"http://181.78.79.131:8000/play/a0q9","tipo":"ts","externo":false,"proxy":true,"vlc":true,"fallback":"tnt-web"},
+ {"id":"tnt-web","nombre":"TNT Sports Premium (web)","grupo":"TNT Sports","url":"https://streamxhd1.com/live2.php?stream=max2","tipo":"iframe","externo":true,"proxy":false,"vlc":false,"fallback":"tnt-alt1"},
+ {"id":"tnt-alt1","nombre":"TNT Sports Premium (alt)","grupo":"TNT Sports","url":"https://la18hd.su/vivo/canales.php?stream=tntsportschile","tipo":"iframe","externo":true,"proxy":false,"vlc":false,"fallback":"tnt-alt2"},
+ {"id":"tnt-alt2","nombre":"TNT Sports Premium (alt 2)","grupo":"TNT Sports","url":"https://pirlotv.la/en-vivo/tnt-sports-chile.php","tipo":"iframe","externo":true,"proxy":false,"vlc":false,"fallback":"tnt-alt3"},
+ {"id":"tnt-alt3","nombre":"TNT Sports Premium (alt 3)","grupo":"TNT Sports","url":"https://librefutbol.cloud/en-vivo/tnt-sports-chile","tipo":"iframe","externo":true,"proxy":false,"vlc":false,"fallback":"tnt-alt4"},
+ {"id":"tnt-alt4","nombre":"TNT Sports Premium (alt 4)","grupo":"TNT Sports","url":"https://deporflix.pe/canales/tnt-sports-chile/","tipo":"iframe","externo":true,"proxy":false,"vlc":false,"fallback":null},
+ {"id":"tvn","nombre":"TVN","grupo":"Nacional","url":"https://iptv.bitred.cl/tvn/index.m3u8","tipo":"hls","externo":false,"proxy":true,"vlc":false,"fallback":null},
+ {"id":"c13","nombre":"Canal 13","grupo":"Nacional","url":"http://15.204.246.24:8080/Canal13HD/index.m3u8","tipo":"hls","externo":false,"proxy":true,"vlc":false,"fallback":null},
+ {"id":"chv","nombre":"Chilevisión","grupo":"Nacional","url":"http://15.204.246.24:8080/CHVHD/index.m3u8","tipo":"hls","externo":false,"proxy":true,"vlc":false,"fallback":null},
+ {"id":"tvmas","nombre":"TV+","grupo":"Nacional","url":"https://jireh-8-hls-video-us-isp.dps.live/hls-video/6283je82983je9823je8jowowiekldk9838274/tvmas/tvmas.smil/playlist.m3u8","tipo":"hls","externo":false,"proxy":false,"vlc":false,"fallback":null},
+ {"id":"demo-hls","nombre":"Señal de prueba HLS","grupo":"Otros","url":"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8","tipo":"hls","externo":false,"proxy":false,"vlc":false,"fallback":null}
 ]
