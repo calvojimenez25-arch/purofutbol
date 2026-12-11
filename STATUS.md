@@ -93,3 +93,25 @@ Confirmacion visual:
 Un canal con audio MP2 **no se puede reproducir en ningun navegador**.
 Ni Chrome, ni Safari, ni iPhone. Solo VLC o ffmpeg.
 Para esos canales la app debe ofrecer VLC, no reintentar.
+
+---
+
+## Fix aplicado y verificado en produccion
+
+El reproductor ahora tiene un vigia de codec: si a los 10 s el `<video>` no
+tiene nada en `buffered`, cierra hls.js y ofrece VLC. No reintenta al vacio.
+
+Verificado contra la app publicada:
+
+| Canal | Resultado |
+|---|---|
+| Senal de prueba HLS (aac) | `readyState 4`, `buffered 1`, `currentTime 15.54`, imagen real en captura |
+| TVN (mp2) | mensaje "Tu navegador no puede con esta senal (codec de audio no soportado). VLC si." + botones Abrir en VLC / Copiar enlace |
+
+Antes TVN quedaba negro sin explicacion. Ahora dice que pasa y da la salida.
+
+### Pendiente unico: TNT
+
+No se puede medir desde este contenedor (sus hosts rechazan esta red con
+`HTTP 000` / `403`). El protocolo de 3 pruebas para correr en red propia
+esta en `PRUEBA-TNT.md`.
