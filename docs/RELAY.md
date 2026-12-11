@@ -1,43 +1,53 @@
 # Configuración del Relay para Canales
 
-## URL del Relay Desplegado
+## Opción A: Relay Local (Recomendado para pruebas)
 
+Ejecuta en tu máquina:
+
+```bash
+cd purofutbol
+node docs/relay-local.js
 ```
-https://purofutbol-relay.pacific-traffic.workers.dev
+
+Aparecerá:
+```
+✓ Relay local escuchando en http://127.0.0.1:3000
+En la app, Canales > Ajustes, pega: http://127.0.0.1:3000
 ```
 
-## Cómo Configurar
+Luego en la app:
+1. Pestaña **Canales** > **Ajustes**
+2. Pega: `http://127.0.0.1:3000`
+3. Toca **Guardar relay**
 
-1. Abre la app en tu iPhone: https://calvojimenez25-arch.github.io/purofutbol/
-2. Pestaña **Canales** > **Ajustes**
-3. Pega la URL del relay en el campo "Relay (URL de tu worker)"
-4. Toca **Guardar relay**
-5. Debe aparecer "Relay guardado."
+## Opción B: Relay Cloudflare (Producción)
 
-## Cómo Funciona
+URL: https://purofutbol-relay.pacific-traffic.workers.dev
 
-- Canales con `proxy: true` (HTTP) se proxifican a través del relay
-- Canales con `proxy: false` (HTTPS) usan enlace directo
-- Si un canal falla, intenta el fallback automáticamente
+Pasos:
+1. Ve a: https://dash.cloudflare.com/claim-preview?claimToken=TOQKTy8CY8vC2hSN7FThwAev9YDXdCnqMATmuUteWdM
+2. Reclama la cuenta
+3. En la app, Canales > Ajustes
+4. Pega: `https://purofutbol-relay.pacific-traffic.workers.dev`
+5. Guardar relay
 
 ## Canales Disponibles (15)
 
-### TNT Sports (10 señales)
-- HBO Max · TNT Sports (oficial) → Safari
-- TNT Sports HD (1080p) → relay
-- TNT Sports 480p → relay
-- TNT Sports SD → relay
-- TNT Sports TS → VLC (8 segundos)
-- 5 alternativas web
+### TNT Sports (10)
+- HBO Max oficial → Safari
+- TNT HD, 480p, SD → relay
+- TNT TS → VLC (8 segundos)
+- 5 alternativas web → Safari
 
 ### Nacionales (3)
-- TVN → relay
-- Canal 13 → relay
-- Chilevisión → relay
+- TVN, Canal 13, Chilevisión → relay
 - TV+ → directo
 
 ### Demo
 - Señal de prueba HLS → directo
 
-## Nota
-El relay está en una cuenta temporal de Cloudflare. Será remplazado por una permanente pronto.
+## Cómo Funciona
+
+- Canales con `proxy: true` (HTTP) → pasan por relay
+- Canales con `proxy: false` (HTTPS) → directo
+- Si falla → intenta fallback automático
