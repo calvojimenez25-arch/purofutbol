@@ -24,7 +24,30 @@ const IP = getLocalIP();
 http.createServer(async (req, res) => {
   const u = new URL(req.url, `http://localhost:${PORT}`);
   if (req.method === 'OPTIONS') { res.writeHead(200, C); return res.end(); }
-  
+
+  // GET / = instrucciones
+  if (req.method === 'GET' && u.pathname === '/') {
+    const html = `<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Relay PuroFútbol</title>
+<style>body{font-family:sans-serif;max-width:600px;margin:50px auto;padding:20px}code{background:#f0f0f0;padding:5px 10px;border-radius:3px}button{padding:10px 20px;background:#007AFF;color:white;border:none;border-radius:5px;cursor:pointer}</style></head>
+<body><h1>✓ Relay escuchando</h1>
+<h2>Tu URL local:</h2>
+<code>http://${IP}:${PORT}</code>
+<button onclick="navigator.clipboard.writeText('http://${IP}:${PORT}')">Copiar</button>
+<h2>Pasos:</h2>
+<ol>
+<li>iPhone Safari: https://calvojimenez25-arch.github.io/purofutbol/</li>
+<li>Tab "Canales"</li>
+<li>Ajustes > Input Relay</li>
+<li>Pega: <code>http://${IP}:${PORT}</code></li>
+<li>Click "Guardar relay"</li>
+<li>Click "Ver" en canal</li>
+<li>¡Reproduce!</li>
+</ol></body></html>`;
+    res.writeHead(200, {'content-type':'text/html;charset=utf-8',...C});
+    return res.end(html);
+  }
+
   const q = u.search.startsWith('?u=') ? u.search.slice(3) : null;
   if (!q) { res.writeHead(400, C); return res.end('falta u'); }
   

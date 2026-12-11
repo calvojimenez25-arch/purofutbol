@@ -12,7 +12,7 @@ Fecha: 2026-12-11
 - localStorage: guarda URL relay y canales importados
 - UI: Tab "Canales" renderiza completo con Ajustes, Importar/Exportar
 
-## Paso 1: Iniciar Relay Local
+## Paso 1: Iniciar Relay Local (Auto-configurado)
 
 En tu máquina (macOS/Linux/Windows):
 
@@ -23,15 +23,14 @@ node docs/relay-local.js
 
 Salida esperada:
 ```
-✓ Relay escuchando en http://192.0.2.2:3000
+✓ Relay escuchando en http://192.168.1.X:3000
 
 En el iPhone:
-  Canales > Ajustes > Relay
-  Pega: http://192.0.2.2:3000
-  Guardar relay
+  Safari: http://192.168.1.X:3000
+  (Verás instrucciones + URL para copiar)
 ```
 
-Nota la IP que aparece (ej: 192.168.1.100 en WiFi real, o 192.0.2.2 en container).
+**Tu IP se detecta automáticamente.** Accede a `http://[TU_IP_LOCAL]:3000` en navegador para ver instrucciones listas.
 
 ## Paso 2: Acceder en iPhone (misma WiFi)
 
@@ -44,14 +43,16 @@ Deberías ver:
 - 15 canales listados (TNT, TVN, etc)
 - Opciones "Abrir en Safari" o "Ver"
 
-## Paso 3: Configurar Relay (Opción A: Web Browser)
+## Paso 3: Configurar Relay (Automático)
 
-1. En iPhone, Tab "Canales" > Ajustes
-2. Input "Relay (URL de tu worker)"
-3. Pega: http://[IP_DEL_RELAY]:3000
-   - Reemplaza [IP_DEL_RELAY] con tu IP local (ej: 192.168.1.100)
-4. Click "Guardar relay"
-5. Verás: "Relay guardado."
+1. Terminal abierta: `node docs/relay-local.js` detecta TU IP
+2. En iPhone Safari: Accede a `http://[TU_IP]:3000` (desde tu terminal)
+3. Copia la URL que aparece (copy button)
+4. Vuelve a: https://calvojimenez25-arch.github.io/purofutbol/
+5. Tab "Canales" > Ajustes > Input Relay
+6. Pega URL copiada
+7. Click "Guardar relay"
+8. Verás: "Relay guardado."
 
 ## Paso 4: Reproducir Canales
 
