@@ -260,8 +260,10 @@
 
   /* URL final: con proxy y relay configurado va por el relay; si no, tal cual. */
   function srcDe(ch) {
-    if (ch.proxy && state.relay) return state.relay + '?u=' + encodeURIComponent(ch.url);
-    return ch.url;
+    if (!ch.proxy || !state.relay) return ch.url;
+    // transcode: señales sin keyframe IDR. El relay las recodifica segmento a
+    // segmento; sin esto el navegador las rechaza enteras (pantalla negra).
+    return state.relay + '?u=' + encodeURIComponent(ch.url) + (ch.transcode ? '&tc=1' : '');
   }
 
   function renderAcciones(ch, grande) {
@@ -313,8 +315,6 @@
       return;
     }
     renderAcciones(ch, false);
-    // Señal ya medida como no reproducible en navegador: no hacer esperar 10 s
-    // en negro, ir directo a VLC.
     if (ch.navegador === false) return incompatible(ch, fb, vis);
     if (ch.proxy && !state.relay) msg.textContent = 'Falta configurar el relay. Usando enlace directo.';
     const src = srcDe(ch);
@@ -360,7 +360,9 @@
       if (v.buffered.length) return;
       try { cerrar(); } catch {}
       incompatible(ch, fb, vis);
-    }, 10000);
+      // Las señales que se recodifican en el relay tardan más en dar el primer
+      // segmento (arranque en frío de la función), así que se les da margen.
+    }, ch.transcode ? 30000 : 10000);
     const ov = el('div', { class: 'overlay' }, el('button', { class: 'btn', type: 'button', onclick: () => { ov.remove(); iniciar(); } }, 'Reproducir'));
     stage.append(v, ov);
   }

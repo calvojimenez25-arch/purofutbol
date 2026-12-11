@@ -119,7 +119,7 @@
     "proxy": true,
     "vlc": false,
     "fallback": null,
-    "navegador": false
+    "transcode": true
   },
   {
     "id": "c13",
