@@ -25,8 +25,8 @@ http.createServer(async (req, res) => {
   const u = new URL(req.url, `http://localhost:${PORT}`);
   if (req.method === 'OPTIONS') { res.writeHead(200, C); return res.end(); }
 
-  // GET / = instrucciones
-  if (req.method === 'GET' && u.pathname === '/') {
+  // GET / sin parámetros = instrucciones
+  if (req.method === 'GET' && u.pathname === '/' && !u.search) {
     const html = `<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Relay PuroFútbol</title>
 <style>body{font-family:sans-serif;max-width:600px;margin:50px auto;padding:20px}code{background:#f0f0f0;padding:5px 10px;border-radius:3px}button{padding:10px 20px;background:#007AFF;color:white;border:none;border-radius:5px;cursor:pointer}</style></head>
