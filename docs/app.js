@@ -346,8 +346,18 @@
           h.destroy(); fallar();
         });
         h.loadSource(src); h.attachMedia(v); v.play().catch(() => {});
+        vigilar(() => h.destroy());
       }).catch(fallar);
     };
+    // Vigía de códec: algunas señales chilenas traen audio MP2 (MPEG-1 Layer II),
+    // que ningún navegador soporta en MSE. Los segmentos cargan, pero el
+    // SourceBuffer queda vacío: pantalla negra, sin error. No hay reintento que
+    // lo arregle, así que a los 10 s sin buffer se ofrece VLC.
+    const vigilar = (cerrar) => programar(() => {
+      if (v.buffered.length) return;
+      try { cerrar(); } catch {}
+      incompatible(ch, fb, vis);
+    }, 10000);
     const ov = el('div', { class: 'overlay' }, el('button', { class: 'btn', type: 'button', onclick: () => { ov.remove(); iniciar(); } }, 'Reproducir'));
     stage.append(v, ov);
   }
@@ -373,6 +383,15 @@
     const f = el('iframe', { allow: 'autoplay; fullscreen; encrypted-media', allowfullscreen: '', referrerpolicy: 'no-referrer' });
     const ov = el('div', { class: 'overlay' }, el('button', { class: 'btn', type: 'button', onclick: () => { f.src = ch.url; ov.remove(); } }, 'Reproducir'));
     stage.append(f, ov);
+  }
+
+  /* Señal que el navegador no puede decodificar (típico: audio MP2). VLC sí puede. */
+  function incompatible(ch, fb, vis) {
+    stage.replaceChildren();
+    renderAcciones(ch, true);
+    msg.textContent = 'Tu navegador no puede con esta señal (códec de audio no soportado). VLC sí. ';
+    const nx = fb && !vis.has(fb) && todosCanales().find((x) => x.id === fb);
+    if (nx) msg.append(el('button', { class: 'btn alt', type: 'button', onclick: () => { vis.add(nx.id); reproducir(nx, nx.fallback, vis); } }, 'Probar alternativa'));
   }
 
   function fallo(ch, fb, vis) {
