@@ -1,0 +1,182 @@
+[
+  {
+    "id": "T1a",
+    "nombre": "Carga en /purofutbol/ con partidos",
+    "ok": true,
+    "evidencia": "tarjetas=20"
+  },
+  {
+    "id": "T1b",
+    "nombre": "Tab La U renderiza",
+    "ok": true,
+    "evidencia": "tarjetas=30"
+  },
+  {
+    "id": "T1c",
+    "nombre": "Canales muestra HBO Max y señal de prueba",
+    "ok": true,
+    "evidencia": "texto canales ok"
+  },
+  {
+    "id": "T1d",
+    "nombre": "Sin errores de consola ni contenido mixto",
+    "ok": true,
+    "evidencia": "errores=0 mixto=0 "
+  },
+  {
+    "id": "T1e",
+    "nombre": "SW activo con caché v2",
+    "ok": true,
+    "evidencia": "scope=http://localhost:8081/purofutbol/ caches=purofutbol-shell-v2,purofutbol-data-v2"
+  },
+  {
+    "id": "T2a",
+    "nombre": "Sin relay: \"Falta configurar el relay\"",
+    "ok": true,
+    "evidencia": "estado visible"
+  },
+  {
+    "id": "T2b",
+    "nombre": "Guardar relay persiste en purofutbol.relay",
+    "ok": true,
+    "evidencia": "ls=http://127.0.0.1:8090/"
+  },
+  {
+    "id": "T2c",
+    "nombre": "Mensaje \"Relay guardado.\"",
+    "ok": true,
+    "evidencia": "aviso"
+  },
+  {
+    "id": "T2d",
+    "nombre": "Relay vacío avisa \"Falta configurar el relay.\"",
+    "ok": true,
+    "evidencia": "aviso"
+  },
+  {
+    "id": "T3a",
+    "nombre": "Importar JSON inválido muestra error",
+    "ok": true,
+    "evidencia": "aviso"
+  },
+  {
+    "id": "T3b",
+    "nombre": "Importar: 2 entran, 2 fallan",
+    "ok": true,
+    "evidencia": "Importados: 2. Fallidos: 2. #3: protocolo no soportado · #4: falta id"
+  },
+  {
+    "id": "T3c",
+    "nombre": "Canales importados aparecen en la lista",
+    "ok": true,
+    "evidencia": "tarjetas"
+  },
+  {
+    "id": "T3d",
+    "nombre": "Merge por id: no duplica y pisa",
+    "ok": true,
+    "evidencia": "ids=t-ts,h-proxy"
+  },
+  {
+    "id": "T3e",
+    "nombre": "Exportar copia JSON completo al portapapeles",
+    "ok": true,
+    "evidencia": "items=2"
+  },
+  {
+    "id": "T3f",
+    "nombre": "Borrar un canal importado",
+    "ok": true,
+    "evidencia": "quitado"
+  },
+  {
+    "id": "T3g",
+    "nombre": "Borrar todo (con confirmación) limpia purofutbol.canales",
+    "ok": true,
+    "evidencia": "ls=null"
+  },
+  {
+    "id": "T4a",
+    "nombre": "URL proxificada = relay + ?u= + encodeURIComponent(url)",
+    "ok": true,
+    "evidencia": "pedido=http://127.0.0.1:8091/?u=http%3A%2F%2F203.0.113.10%3A8000%2Fplay%2Fa0q9"
+  },
+  {
+    "id": "T5a",
+    "nombre": "Relay 502: a los 8 s \"Esta señal necesita VLC\" y VLC grande",
+    "ok": true,
+    "evidencia": "msg=\"Esta señal necesita VLC. Probar alternativa\" vlcGrande=1"
+  },
+  {
+    "id": "T5b",
+    "nombre": "Botón VLC con esquema x-callback y url codificada",
+    "ok": true,
+    "evidencia": "vlc-x-callback://x-callback-url/stream?url=http%3A%2F%2F203.0.113.10%3A8000%2Fplay%2Fa0q9"
+  },
+  {
+    "id": "T5c",
+    "nombre": "Botón \"Copiar enlace\" visible",
+    "ok": true,
+    "evidencia": "visible"
+  },
+  {
+    "id": "T5d",
+    "nombre": "Fallback a demo-hls sin romper (readyState>=2)",
+    "ok": true,
+    "evidencia": "readyState=4"
+  },
+  {
+    "id": "T5e",
+    "nombre": "Overlay desaparece tras reproducir",
+    "ok": true,
+    "evidencia": "overlays=0"
+  },
+  {
+    "id": "T5f",
+    "nombre": "Sin errores de página durante el fallback",
+    "ok": true,
+    "evidencia": "console: Failed to load resource: the server responded with a status of 502 (Bad Gateway)"
+  },
+  {
+    "id": "T6a",
+    "nombre": "Sin relay: avisa \"Falta configurar el relay\"",
+    "ok": true,
+    "evidencia": "msg=\"Falta configurar el relay. Usando enlace directo.\""
+  },
+  {
+    "id": "T7a",
+    "nombre": "HLS proxificado: readyState>=2 y overlay fuera",
+    "ok": true,
+    "evidencia": "canPlayType=\"maybe\" hls.js=undefined readyState=4"
+  },
+  {
+    "id": "T7b",
+    "nombre": "Cero contenido mixto en HLS proxificado",
+    "ok": true,
+    "evidencia": "mixto=0"
+  },
+  {
+    "id": "T7c",
+    "nombre": "Abrir en VLC visible en el reproductor",
+    "ok": true,
+    "evidencia": "visible"
+  },
+  {
+    "id": "T8",
+    "nombre": "HBO Max (externo) abre en Safari en pestaña nueva",
+    "ok": true,
+    "evidencia": "href=https://www.hbomax.com/cl/es/sports/tnt-sports"
+  },
+  {
+    "id": "T9",
+    "nombre": "Copiar enlace pone la URL original en el portapapeles",
+    "ok": true,
+    "evidencia": "clip=https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+  },
+  {
+    "id": "T10",
+    "nombre": "localStorage vacío/corrupto: no rompe partidos ni canales",
+    "ok": true,
+    "evidencia": "tarjetas=20"
+  }
+]

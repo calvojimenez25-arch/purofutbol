@@ -1,0 +1,17 @@
+[
+  {
+    "id": "T7d",
+    "ok": true,
+    "ev": "hls.js cargado=function readyState>=2=true pageerrors=0"
+  },
+  {
+    "id": "T12",
+    "ok": true,
+    "ev": "msg=\"La señal falló, probando alternativa.\" readyState>=2 en demo-hls=true pageerrors=0"
+  },
+  {
+    "id": "T13",
+    "ok": true,
+    "ev": "msg=\"No se pudo reproducir. Abrir en Safari\" pageerrors=0"
+  }
+]

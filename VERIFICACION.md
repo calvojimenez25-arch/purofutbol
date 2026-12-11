@@ -24,7 +24,9 @@ Corrida: 2026-12-10, `python3 -m http.server 8080 --directory docs`, Chromium 39
 
 Entorno: Chromium headless vía Playwright, 390x844, mobile + touch, subpath `/purofutbol/` servido desde `docs/`.
 Relay de prueba: el código de `worker/index.js` corre en local (adaptador Node, puerto 8090). Origen caído simulado: puerto 8091 responde 502.
-Scripts: `tools/verify_canales/verify.js` y `verify2.js`.
+Scripts: `tools/verify_canales/verify.cjs` y `verify2.cjs`. Son `.cjs` porque el `package.json` del repo tiene `"type": "module"` y con `.js` fallaban con `require is not defined`.
+Ejecución: sitio servido desde una copia de `docs/` en `http://localhost:8081/purofutbol/`, relay local con `worker/index.js` en 8090, origen 502 simulado en 8091, `NODE_PATH` apuntando al Playwright global. Corrida 2026-12-10: `verify.cjs` Total 30, fallos 0; `verify2.cjs` fallos 0.
+Estado del worker desplegado: `https://summer-rice-641b.calvojimenez25.workers.dev/` responde `Hello World!` también con `?u=`, así que el relay real sigue sin el código de `worker/index.js`. Pendiente del dueño: pegar `worker/index.js` en Cloudflare y redeployar. Hasta entonces, las pruebas de relay usan la copia local.
 
 **Hallazgo bloqueante:** el worker desplegado en `https://summer-rice-641b.calvojimenez25.workers.dev/` responde `Hello World!` a `?u=` con el stream de prueba. No es el código de `worker/index.js`. Según la instrucción no se desplegó ni se editó en Cloudflare. Hay que pegar `worker/index.js` en el editor de Cloudflare y redeployar. Las pruebas de relay usan la copia local.
 
