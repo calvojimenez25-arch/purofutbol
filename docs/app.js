@@ -335,7 +335,16 @@
       cargarHls().then((Hls) => {
         if (!Hls.isSupported()) { fallar(); return; }
         const h = new Hls();
-        h.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) { h.destroy(); fallar(); } });
+        let recuperado = 0;
+        h.on(Hls.Events.ERROR, (_, d) => {
+          if (!d.fatal) return;
+          // Streams en vivo a veces fallan al decodificar el primer segmento
+          // (sin keyframe inicial). hls.js puede recuperarse: reintentar antes
+          // de rendirse, en vez de destruir al primer error.
+          if (d.type === 'mediaError' && recuperado < 3) { recuperado++; h.recoverMediaError(); return; }
+          if (d.type === 'networkError' && recuperado < 3) { recuperado++; h.startLoad(); return; }
+          h.destroy(); fallar();
+        });
         h.loadSource(src); h.attachMedia(v); v.play().catch(() => {});
       }).catch(fallar);
     };
