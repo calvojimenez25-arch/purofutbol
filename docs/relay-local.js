@@ -1,9 +1,7 @@
 #!/usr/bin/env node
-// Relay local para PuroFútbol - ejecutar con: node relay-local.js
-// Escucha en http://localhost:3000
-
 import http from 'node:http';
 import { URL } from 'node:url';
+import { networkInterfaces } from 'node:os';
 
 const PORT = 3000;
 const ALLOW = new Set([
@@ -13,38 +11,36 @@ const ALLOW = new Set([
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15';
 const C = { 'access-control-allow-origin':'*', 'access-control-allow-headers':'*' };
 
+function getLocalIP() {
+  for (const name of Object.keys(networkInterfaces())) {
+    for (const iface of networkInterfaces()[name]) {
+      if (iface.family === 'IPv4' && !iface.internal) return iface.address;
+    }
+  }
+  return 'localhost';
+}
+
+const IP = getLocalIP();
 http.createServer(async (req, res) => {
   const u = new URL(req.url, `http://localhost:${PORT}`);
   if (req.method === 'OPTIONS') { res.writeHead(200, C); return res.end(); }
   
   const q = u.search.startsWith('?u=') ? u.search.slice(3) : null;
-  if (!q) {
-    res.writeHead(400, C);
-    return res.end('falta u');
-  }
+  if (!q) { res.writeHead(400, C); return res.end('falta u'); }
   
   let t;
   try { t = new URL(decodeURIComponent(q)); }
   catch { try { t = new URL(q); } catch { res.writeHead(400, C); return res.end('u invalida'); } }
   
-  if (!/^https?:$/.test(t.protocol)) {
-    res.writeHead(400, C);
-    return res.end('protocolo no soportado');
-  }
-  if (!ALLOW.has(t.hostname)) {
-    res.writeHead(403, C);
-    return res.end(`host no permitido: ${t.hostname}`);
-  }
+  if (!/^https?:$/.test(t.protocol)) { res.writeHead(400, C); return res.end('protocolo no soportado'); }
+  if (!ALLOW.has(t.hostname)) { res.writeHead(403, C); return res.end(`host no permitido: ${t.hostname}`); }
   
   try {
     const r = await fetch(t.toString(), {
       headers: { 'user-agent': UA, 'accept': '*/*', 'accept-language': 'es-CL,es;q=0.9' }
     });
     
-    if (!r.ok) {
-      res.writeHead(502, C);
-      return res.end(`origen ${r.status}`);
-    }
+    if (!r.ok) { res.writeHead(502, C); return res.end(`origen ${r.status}`); }
     
     const ct = r.headers.get('content-type') || '';
     const isHls = /mpegurl/i.test(ct) || /\.m3u8($|\?)/i.test(t.pathname + t.search);
@@ -59,7 +55,7 @@ http.createServer(async (req, res) => {
     
     const texto = await r.text();
     const base = new URL(t.toString());
-    const prox = (abs) => `http://localhost:${PORT}?u=${encodeURIComponent(abs)}`;
+    const prox = (abs) => `http://${IP}:${PORT}?u=${encodeURIComponent(abs)}`;
     const abs = (x) => { try { return new URL(x, base).toString(); } catch { return null; } };
     
     const salida = texto.split('\n').map(l => {
@@ -76,7 +72,10 @@ http.createServer(async (req, res) => {
     res.writeHead(502, C);
     res.end(`origen caido: ${e.message}`);
   }
-}).listen(PORT, '127.0.0.1', () => {
-  console.log(`\n✓ Relay local escuchando en http://127.0.0.1:${PORT}`);
-  console.log(`\nEn la app, Canales > Ajustes, pega: http://127.0.0.1:${PORT}\n`);
+}).listen(PORT, '0.0.0.0', () => {
+  console.log(`\n✓ Relay escuchando en http://${IP}:${PORT}`);
+  console.log(`\nEn el iPhone:`);
+  console.log(`  Canales > Ajustes > Relay`);
+  console.log(`  Pega: http://${IP}:${PORT}`);
+  console.log(`  Guardar relay\n`);
 });
