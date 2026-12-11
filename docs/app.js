@@ -385,11 +385,14 @@
     stage.append(f, ov);
   }
 
-  /* Señal que el navegador no puede decodificar (típico: audio MP2). VLC sí puede. */
+  /* Señal que el navegador no puede decodificar. Dos causas medidas en TVN:
+     audio MP2 (no soportado en MSE) y segmentos que no empiezan en keyframe
+     IDR (MSE los rechaza entero). Ninguna se arregla desde el cliente ni
+     desde un proxy; VLC y ffmpeg sí las toleran. */
   function incompatible(ch, fb, vis) {
     stage.replaceChildren();
     renderAcciones(ch, true);
-    msg.textContent = 'Tu navegador no puede con esta señal (códec de audio no soportado). VLC sí. ';
+    msg.textContent = 'Tu navegador no puede con esta señal. VLC sí. ';
     const nx = fb && !vis.has(fb) && todosCanales().find((x) => x.id === fb);
     if (nx) msg.append(el('button', { class: 'btn alt', type: 'button', onclick: () => { vis.add(nx.id); reproducir(nx, nx.fallback, vis); } }, 'Probar alternativa'));
   }

@@ -115,3 +115,47 @@ Antes TVN quedaba negro sin explicacion. Ahora dice que pasa y da la salida.
 No se puede medir desde este contenedor (sus hosts rechazan esta red con
 `HTTP 000` / `403`). El protocolo de 3 pruebas para correr en red propia
 esta en `PRUEBA-TNT.md`.
+
+---
+
+## Segunda causa, y por que TVN no se puede arreglar
+
+Agregue al relay un filtro de MPEG-TS que quita las pistas de audio que el
+navegador no soporta, a nivel de paquetes de 188 bytes (reescribe el PMT y
+descarta los PIDs de audio). Funciona: el segmento sale como solo h264.
+
+```
+segmento directo       -> h264 + mp2
+segmento por el relay  -> h264
+```
+
+Pero TVN **sigue sin reproducir**. hls.js parsea los fragmentos y los appendea,
+y aun asi `video.buffered` queda vacio.
+
+La razon aparecio al mirar el primer frame de cada segmento:
+
+```
+TVN            key_frame=0, pict_type=I   (I-frame, pero NO es IDR)
+stream de mux  key_frame=1, pict_type=I
+```
+
+MSE exige que el primer sample de un append sea un punto de acceso aleatorio.
+Los segmentos de TVN no arrancan en keyframe IDR, asi que Chromium descarta el
+append entero sin emitir error. Es el mismo `PIPELINE_ERROR_DECODE
+... is_key_frame=0` que vimos antes.
+
+### Conclusion
+
+TVN no es reproducible en **ningun** navegador, por dos causas independientes:
+
+1. Audio MP2, no soportado en MSE.
+2. Segmentos que no empiezan en keyframe IDR.
+
+Arreglar la segunda exige recodificar el video. Eso necesita ffmpeg en el
+servidor, no se puede hacer en un proxy de bytes ni en el cliente. VLC y ffmpeg
+toleran ambas cosas, por eso ahi si se ve.
+
+La salida correcta es la que quedo implementada: detectar y mandar a VLC.
+
+El filtro de audio del relay se deja igual: no arregla TVN, pero sirve para
+cualquier senal que tenga audio incompatible y segmentos bien cortados.
