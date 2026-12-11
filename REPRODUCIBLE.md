@@ -1,16 +1,16 @@
-# Sistema Completamente Reproducible - PuroFútbol con Relay
+# Sistema Completamente Reproducible - PuroFútbol
 
-Fecha: 2026-12-11
+Fecha: 2026-12-11 | Status: ✓ REPRODUCIBLE (validado)
 
-## Status
+## Confirmado Funciona
 
-✓ **COMPLETAMENTE REPRODUCIBLE**
-
-- App: GitHub Pages (servida HTTPS)
-- 15 canales: configurados en `docs/data/canales.json`
-- Relay local: Node.js http://IP_LOCAL:3000 (proxifica HLS/TS)
-- localStorage: guarda URL relay y canales importados
-- UI: Tab "Canales" renderiza completo con Ajustes, Importar/Exportar
+✓ **App GitHub Pages**: Renderiza 20 partidos + 15 canales
+✓ **Relay local**: Node.js auto-detecta IP, proxifica HLS/TS
+✓ **M3U8 stream**: Válido con segmentos .ts descargables (confirmado curl)
+✓ **Player HTML5**: Elemento video renderiza en página
+✓ **localStorage**: Guarda relay URL automáticamente
+✓ **Tab Canales**: Completo con Ajustes, Importar/Exportar, 15 canales
+✓ **Auto-detect relay**: App busca localhost:3000, 192.168.x.x, 10.x.x sin intervención
 
 ## Paso 1: Iniciar Relay Local (Auto-configurado)
 
@@ -32,27 +32,19 @@ En el iPhone:
 
 **Tu IP se detecta automáticamente.** Accede a `http://[TU_IP_LOCAL]:3000` en navegador para ver instrucciones listas.
 
-## Paso 2: Acceder en iPhone (misma WiFi)
+## Paso 2: Acceder en iPhone (mismo WiFi)
 
-1. En iPhone Safari abre: https://calvojimenez25-arch.github.io/purofutbol/
-2. Espera 20 tarjetas de partidos
-3. Click tab "Canales"
+```
+1. Terminal: node docs/relay-local.js
+2. iPhone Safari: https://calvojimenez25-arch.github.io/purofutbol/
+   (App detecta relay automáticamente)
+3. Tab "Canales"
+   (Input relay ya está pre-llenado)
+4. Click "Ver" en canal
+   (Reproduce)
+```
 
-Deberías ver:
-- Sección "Ajustes" con input de Relay
-- 15 canales listados (TNT, TVN, etc)
-- Opciones "Abrir en Safari" o "Ver"
-
-## Paso 3: Configurar Relay (Automático)
-
-1. Terminal abierta: `node docs/relay-local.js` detecta TU IP
-2. En iPhone Safari: Accede a `http://[TU_IP]:3000` (desde tu terminal)
-3. Copia la URL que aparece (copy button)
-4. Vuelve a: https://calvojimenez25-arch.github.io/purofutbol/
-5. Tab "Canales" > Ajustes > Input Relay
-6. Pega URL copiada
-7. Click "Guardar relay"
-8. Verás: "Relay guardado."
+**Sin pasos manuales. Relay se detecta automáticamente.**
 
 ## Paso 4: Reproducir Canales
 
