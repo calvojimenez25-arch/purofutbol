@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const SHELL = `purofutbol-shell-${CACHE_VERSION}`;
 const DATA = `purofutbol-data-${CACHE_VERSION}`;
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'manifest.json',
@@ -19,7 +19,10 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   const r = e.request, u = new URL(r.url);
-  if (r.method !== 'GET' || u.origin !== location.origin) return;
+  if (r.method !== 'GET') return;
+  // Workers, streams HLS y TS: solo por red, nunca desde caché.
+  if (u.hostname.endsWith('workers.dev') || /\.(m3u8|ts)$/i.test(u.pathname)) return;
+  if (u.origin !== location.origin) return;
   if (u.pathname.includes('/data/') && u.pathname.endsWith('.json')) {
     e.respondWith((async () => {
       try { const res = await fetch(r); if (res.ok) (await caches.open(DATA)).put(r, res.clone()); return res; }
