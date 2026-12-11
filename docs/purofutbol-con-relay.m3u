@@ -1,0 +1,24 @@
+#EXTM3U
+# Para usar este archivo:
+# 1. Inicia relay: node docs/relay-local.js
+# 2. Reemplaza RELAY_IP con la IP que muestra
+# 3. Abre este archivo en VLC
+
+#EXTINF:-1,TNT Sports HD
+http://RELAY_IP:3000?u=http%3A%2F%2F205.235.6.29%3A8000%2Fplay%2Fa104%2Findex.m3u8
+#EXTINF:-1,TNT Sports 480p
+http://RELAY_IP:3000?u=http%3A%2F%2F209.45.101.130%3A8040%2Fplay%2Fa03s%2Findex.m3u8
+#EXTINF:-1,TNT Sports SD
+http://RELAY_IP:3000?u=http%3A%2F%2F195.178.110.110%2Ftntsports%2Findex.m3u8
+#EXTINF:-1,TNT Sports Premium (TS)
+http://RELAY_IP:3000?u=http%3A%2F%2F181.78.79.131%3A8000%2Fplay%2Fa0q9
+#EXTINF:-1,TVN
+http://RELAY_IP:3000?u=https%3A%2F%2Fiptv.bitred.cl%2Ftvn%2Findex.m3u8
+#EXTINF:-1,Canal 13
+http://RELAY_IP:3000?u=http%3A%2F%2F15.204.246.24%3A8080%2FCanal13HD%2Findex.m3u8
+#EXTINF:-1,Chilevisión
+http://RELAY_IP:3000?u=http%3A%2F%2F15.204.246.24%3A8080%2FCHVHD%2Findex.m3u8
+#EXTINF:-1,TV+ (sin relay - HTTPS)
+https://jireh-8-hls-video-us-isp.dps.live/hls-video/6283je82983je9823je8jowowiekldk9838274/tvmas/tvmas.smil/playlist.m3u8
+#EXTINF:-1,Señal de Prueba HLS
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
