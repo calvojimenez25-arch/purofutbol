@@ -12,14 +12,17 @@
     aviso: null, importBorrador: ''
   };
 
-  // Auto-detectar relay en red local
-  async function autodetectRelay() {
-    if (state.relay) return; // Ya configurado
+  // Auto-detectar relay en red local (síncrono con timeout corto)
+  function autodetectRelay() {
+    if (state.relay) return;
     const urls = ['http://localhost:3000', 'http://192.168.1.1:3000', 'http://192.168.0.1:3000', 'http://10.0.0.1:3000'];
     for (const url of urls) {
       try {
-        const r = await fetch(url + '/', { signal: AbortSignal.timeout(500) });
-        if (r.ok) { state.relay = url; localStorage.setItem(KEY_RELAY, url); return; }
+        const xhr = new XMLHttpRequest();
+        xhr.timeout = 300;
+        xhr.open('GET', url + '/', false); // síncrono
+        xhr.send();
+        if (xhr.status === 200) { state.relay = url; localStorage.setItem(KEY_RELAY, url); return; }
       } catch {}
     }
   }
