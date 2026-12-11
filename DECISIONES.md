@@ -7,3 +7,5 @@
 5. **Rama**: `feat/ios-pwa` en el fork `calvojimenez25-arch/purofutbol`. GitHub Pages sirve `main`/`docs`, así que hay que fusionar la rama a `main`.
 6. **Prompt**: `PROMPT_IOS.md` y `CLAUDE.md` no existen en el repo; se usó el texto de la tarea como especificación.
 7. **Generador**: `tools/extract_ios_data.py` regenera los JSON desde el calendario.
+8. **Relay y lista de canales**: el repo solo trae `docs/data/canales.json` con HBO Max (oficial) y la señal de prueba. La lista de señales se importa desde el teléfono y se guarda en `localStorage`; nunca se publica en el repo. La URL del relay también vive en `localStorage` (`purofutbol.relay`), no en el código.
+9. **Fallback en TS**: en iOS un TS no reproduce en `<video>`. A los 8 s de error se muestra "Esta señal necesita VLC" y el botón de VLC crece; si el canal tiene `fallback`, aparece el botón "Probar alternativa" (no salta solo).
