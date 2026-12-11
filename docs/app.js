@@ -12,15 +12,14 @@
     aviso: null, importBorrador: ''
   };
 
-  // Auto-detectar relay en red local (síncrono con timeout corto)
+  // Auto-detectar relay en red local (síncrono; XHR sync NO admite .timeout)
   function autodetectRelay() {
     if (state.relay) return;
     const urls = ['http://localhost:3000', 'http://127.0.0.1:3000', 'http://192.168.1.1:3000', 'http://192.168.0.1:3000', 'http://10.0.0.1:3000', 'http://172.16.0.1:3000'];
     for (const url of urls) {
       try {
         const xhr = new XMLHttpRequest();
-        xhr.timeout = 200;
-        xhr.open('GET', url + '/', false); // síncrono
+        xhr.open('GET', url + '/', false); // síncrono, sin .timeout (no permitido)
         xhr.send();
         if (xhr.status === 200) { state.relay = url; localStorage.setItem(KEY_RELAY, url); return; }
       } catch {}
