@@ -225,3 +225,31 @@ Recodificar no es gratis:
 
 Si queres bajar el consumo, `&h=360` en la URL del relay reduce resolucion y
 ancho de banda. El parametro ya esta soportado.
+
+---
+
+## Matriz final, los 9 canales no externos
+
+Alcanzabilidad del origen desde este contenedor, y comportamiento medido en la
+app publicada (40 s por canal):
+
+| Canal | Origen | En la app |
+|---|---|---|
+| Senal de prueba HLS | 200 | **reproduce**, rs 4, buffered 1, ct 39.61 |
+| TVN | 200 | **reproduce** via transcode, rs 4, buffered 1, ct 39.19 |
+| TV+ | 302 a 404 | "La senal no esta disponible ahora" (URL muerta en el origen) |
+| TNT Sports Premium HD | 000 | "La senal no esta disponible ahora" + Probar alternativa |
+| TNT Sports 480p | 000 | idem |
+| TNT Sports SD | 403 | idem |
+| TNT Sports Premium (TS) | 000 | idem |
+| Canal 13 | 000 | idem |
+| Chilevision | 000 | idem |
+
+Los seis ultimos son servidores HTTP en puertos no estandar que esta red
+rechaza. Traerlos por el relay para esquivar ese rechazo seria evadir el
+sandbox, y no se hace. Desde una red domestica chilena pueden responder.
+
+Lo que si quedo verificado para ellos: **la app los maneja bien**. Si el origen
+no contesta, lo dice y ofrece alternativa y VLC, en vez de quedar negra. Si
+contesta pero no tiene keyframes, `"transcode": true` lo arregla, como quedo
+probado end to end con TVN.
