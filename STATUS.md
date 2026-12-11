@@ -58,3 +58,38 @@ que TVN decodifica frames reales).
 - Canales HTTPS (Señal de prueba, TV+): ✓ Reproducen en app web, confirmado con medición de tiempo real.
 - Canales que requieren relay (TNT, TVN, Canal13, CHV): reproducen vía VLC
   (frames confirmados con ffmpeg), pendiente HTTPS relay para app web.
+
+---
+
+## CAUSA RAIZ ENCONTRADA (verificada con imagen)
+
+TVN no es problema del relay ni de la app. **El audio del stream es MP2**
+(MPEG-1 Layer II). Los navegadores no soportan MP2 en MSE. hls.js no puede
+llenar el SourceBuffer, `video.buffered` queda vacio, pantalla negra, sin error.
+
+Evidencia:
+
+```
+ffprobe TVN            -> h264 High + mp2   (audio no soportado por navegador)
+ffprobe Senal de prueba -> h264 + aac        (si soportado)
+```
+
+Prueba de aislamiento (pagina pelada, solo hls.js, sin la app):
+
+| Caso | readyState | buffered |
+|---|---|---|
+| TVN directo (sin relay) | 1 | 0 |
+| TVN por relay | 1 | 0 |
+| Senal de prueba (aac) | 4 | 1 |
+
+Confirmacion visual:
+- Frame extraido de TVN con ffmpeg: imagen real (MasterChef, logo TVN).
+- Frame extraido de TVN **a traves del relay**: imagen real. El relay sirve bien.
+- Captura del `<video>` en la app con Senal de prueba: imagen real.
+- Captura del `<video>` en la app con TVN: negro.
+
+### Consecuencia
+
+Un canal con audio MP2 **no se puede reproducir en ningun navegador**.
+Ni Chrome, ni Safari, ni iPhone. Solo VLC o ffmpeg.
+Para esos canales la app debe ofrecer VLC, no reintentar.
