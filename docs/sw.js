@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v3';
 const SHELL = `purofutbol-shell-${CACHE_VERSION}`;
 const DATA = `purofutbol-data-${CACHE_VERSION}`;
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'manifest.json',
@@ -27,5 +27,14 @@ self.addEventListener('fetch', (e) => {
     })());
     return;
   }
-  e.respondWith((async () => (await caches.match(r, { ignoreSearch: true })) || fetch(r))());
+  // Shell (app.js, index.html, app.css): network-first para no servir versión vieja cacheada.
+  e.respondWith((async () => {
+    try {
+      const res = await fetch(r, { cache: 'no-cache' });
+      if (res.ok) (await caches.open(SHELL)).put(r, res.clone());
+      return res;
+    } catch {
+      return (await caches.match(r, { ignoreSearch: true })) || Response.error();
+    }
+  })());
 });
