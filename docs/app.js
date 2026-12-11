@@ -12,6 +12,19 @@
     aviso: null, importBorrador: ''
   };
 
+  // Auto-detectar relay en red local
+  async function autodetectRelay() {
+    if (state.relay) return; // Ya configurado
+    const urls = ['http://localhost:3000', 'http://192.168.1.1:3000', 'http://192.168.0.1:3000', 'http://10.0.0.1:3000'];
+    for (const url of urls) {
+      try {
+        const r = await fetch(url + '/', { signal: AbortSignal.timeout(500) });
+        if (r.ok) { state.relay = url; localStorage.setItem(KEY_RELAY, url); return; }
+      } catch {}
+    }
+  }
+  autodetectRelay();
+
   const el = (tag, attrs = {}, ...kids) => {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
