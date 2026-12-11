@@ -9,7 +9,7 @@ const ALLOW = new Set([
   'play-fulltv.com.ar','iptv.bitred.cl','jireh-8-hls-video-us-isp.dps.live','test-streams.mux.dev'
 ]);
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15';
-const C = { 'access-control-allow-origin':'*', 'access-control-allow-headers':'*' };
+const C = { 'access-control-allow-origin':'*', 'access-control-allow-headers':'*', 'access-control-allow-private-network':'true' };
 
 function getLocalIP() {
   for (const name of Object.keys(networkInterfaces())) {
