@@ -313,6 +313,9 @@
       return;
     }
     renderAcciones(ch, false);
+    // Señal ya medida como no reproducible en navegador: no hacer esperar 10 s
+    // en negro, ir directo a VLC.
+    if (ch.navegador === false) return incompatible(ch, fb, vis);
     if (ch.proxy && !state.relay) msg.textContent = 'Falta configurar el relay. Usando enlace directo.';
     const src = srcDe(ch);
     if (ch.tipo === 'hls') return reproducirHls(ch, fb, src, vis);

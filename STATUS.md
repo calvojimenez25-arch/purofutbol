@@ -159,3 +159,29 @@ La salida correcta es la que quedo implementada: detectar y mandar a VLC.
 
 El filtro de audio del relay se deja igual: no arregla TVN, pero sirve para
 cualquier senal que tenga audio incompatible y segmentos bien cortados.
+
+---
+
+## Medicion final: el stream no tiene ningun keyframe
+
+Conteo de unidades NAL en dos segmentos de TVN (296 frames en total):
+
+```
+tipo 5 (IDR)      : 0
+tipo 1 (non-IDR)  : 300
+tipo 7 (SPS)      : 10
+tipo 8 (PPS)      : 10
+tipo 6 (SEI)      : 300
+```
+
+Cero IDR. El encoder usa intra refresh progresivo con recovery point SEI, nunca
+emite keyframe. ffmpeg y VLC saben arrancar en un recovery point; MSE no: exige
+IDR al inicio de cada append.
+
+Por eso no hay recorte, filtro ni proxy que lo arregle. Solo recodificar.
+
+### Estado del producto
+
+TVN queda marcado en `canales.json` con `"navegador": false`. La app lo manda a
+VLC al instante, sin 10 s de pantalla negra. El vigia de 10 s sigue para las
+senales todavia no medidas, como TNT.
