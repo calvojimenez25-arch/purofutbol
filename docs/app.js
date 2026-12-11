@@ -339,6 +339,7 @@
         if (!Hls.isSupported()) { fallar(); return; }
         const h = new Hls();
         let recuperado = 0;
+        h.on(Hls.Events.MANIFEST_PARSED, () => { v.dataset.lista = '1'; });
         h.on(Hls.Events.ERROR, (_, d) => {
           if (!d.fatal) return;
           // Streams en vivo a veces fallan al decodificar el primer segmento
@@ -359,6 +360,9 @@
     const vigilar = (cerrar) => programar(() => {
       if (v.buffered.length) return;
       try { cerrar(); } catch {}
+      // Sin lista cargada el origen no respondió: es señal caída, no un
+      // problema de códec. Decirlo como es.
+      if (v.dataset.lista !== '1') return caida(ch, fb, vis);
       incompatible(ch, fb, vis);
       // Las señales que se recodifican en el relay tardan más en dar el primer
       // segmento (arranque en frío de la función), así que se les da margen.
@@ -398,6 +402,15 @@
     stage.replaceChildren();
     renderAcciones(ch, true);
     msg.textContent = 'Tu navegador no puede con esta señal. VLC sí. ';
+    const nx = fb && !vis.has(fb) && todosCanales().find((x) => x.id === fb);
+    if (nx) msg.append(el('button', { class: 'btn alt', type: 'button', onclick: () => { vis.add(nx.id); reproducir(nx, nx.fallback, vis); } }, 'Probar alternativa'));
+  }
+
+  /* El origen no entregó la lista: la señal está caída o cambió de dirección. */
+  function caida(ch, fb, vis) {
+    stage.replaceChildren();
+    renderAcciones(ch, true);
+    msg.textContent = 'La señal no está disponible ahora. ';
     const nx = fb && !vis.has(fb) && todosCanales().find((x) => x.id === fb);
     if (nx) msg.append(el('button', { class: 'btn alt', type: 'button', onclick: () => { vis.add(nx.id); reproducir(nx, nx.fallback, vis); } }, 'Probar alternativa'));
   }

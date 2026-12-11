@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v7';
+const CACHE_VERSION = 'v8';
 const SHELL = `purofutbol-shell-${CACHE_VERSION}`;
 const DATA = `purofutbol-data-${CACHE_VERSION}`;
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'manifest.json',
