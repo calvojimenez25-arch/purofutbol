@@ -12,10 +12,13 @@
     aviso: null, importBorrador: ''
   };
 
-  // Auto-detectar relay en red local (síncrono; XHR sync NO admite .timeout)
+  // Relay HTTPS permanente (Vercel) - funciona siempre, sin Mixed Content.
+  const DEFAULT_RELAY = 'https://purofutbol-relay-jsoluciones.vercel.app/api/relay';
+
+  // Auto-detectar relay: red local primero (si existe), sino usar HTTPS permanente.
   function autodetectRelay() {
     if (state.relay) return;
-    const urls = ['http://localhost:3000', 'http://127.0.0.1:3000', 'http://192.168.1.1:3000', 'http://192.168.0.1:3000', 'http://10.0.0.1:3000', 'http://172.16.0.1:3000'];
+    const urls = ['http://localhost:3000', 'http://127.0.0.1:3000'];
     for (const url of urls) {
       try {
         const xhr = new XMLHttpRequest();
@@ -24,6 +27,9 @@
         if (xhr.status === 200) { state.relay = url; localStorage.setItem(KEY_RELAY, url); return; }
       } catch {}
     }
+    // Sin relay local: usar relay HTTPS permanente (sin Mixed Content).
+    state.relay = DEFAULT_RELAY;
+    localStorage.setItem(KEY_RELAY, DEFAULT_RELAY);
   }
   autodetectRelay();
 
