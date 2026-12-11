@@ -325,7 +325,10 @@
     const fallar = () => fallo(ch, fb, vis);
     v.addEventListener('error', fallar);
     const iniciar = () => {
-      if (v.canPlayType('application/vnd.apple.mpegurl')) {
+      // canPlayType puede devolver 'maybe' (string truthy pero NO garantiza
+      // reproducción real, ej. en Chromium). Solo usar <video> nativo con
+      // 'probably' (Safari real); todo lo demás va por hls.js.
+      if (v.canPlayType('application/vnd.apple.mpegurl') === 'probably') {
         v.src = src; v.play().catch(() => {});
         return;
       }
