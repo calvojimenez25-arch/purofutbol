@@ -76,9 +76,22 @@ Con eso sé exactamente qué arreglar, o si no hay nada que arreglar.
 
 ---
 
+## Si TNT responde pero no se ve
+
+Probalo con recodificación, igual que TVN. Pegá esto en el navegador:
+
+```
+https://purofutbol-relay-jsoluciones.vercel.app/api/relay?u=http%3A%2F%2F205.235.6.29%3A8000%2Fplay%2Fa104%2Findex.m3u8&tc=1
+```
+
+Si eso te da video, avisame y marco TNT con `"transcode": true` en
+`canales.json`, como quedó TVN.
+
 ## Lo que ya está confirmado (sin TNT)
 
 - El relay HTTPS funciona: saqué un frame de video real de TVN pasando por él.
 - La app reproduce imagen real en navegador (confirmado con captura de pantalla).
-- TVN no se puede ver en **ningún** navegador: su audio es MP2. Solo VLC.
-- La app ahora detecta ese caso a los 10 s y ofrece VLC en vez de quedar negra.
+- TVN **sí se ve ahora** en el navegador: el relay recodifica sus segmentos
+  forzando keyframe. Verificado con `readyState 4` y 40 s de reproducción
+  sostenida, con captura de imagen.
+- Para señales aún no medidas, la app espera 10 s y si no hay buffer ofrece VLC.

@@ -185,3 +185,43 @@ Por eso no hay recorte, filtro ni proxy que lo arregle. Solo recodificar.
 TVN queda marcado en `canales.json` con `"navegador": false`. La app lo manda a
 VLC al instante, sin 10 s de pantalla negra. El vigia de 10 s sigue para las
 senales todavia no medidas, como TNT.
+
+---
+
+## RESUELTO: TVN se ve en el navegador
+
+Como el stream no tiene ningun IDR, la unica salida era recodificar. Se hizo.
+
+`api/tc.js` en el relay es una funcion Node con ffmpeg que toma cada segmento,
+lo escala a 480p y fuerza keyframe en el primer frame:
+
+```
+-copyts -threads 2 -vf scale=-2:480 -c:v libx264 -preset ultrafast
+-tune zerolatency -g 25 -forced-idr 1 -force_key_frames expr:eq(n,0) -an
+```
+
+`api/relay.js` enruta los segmentos ahi cuando se pide `tc=1`, y arrastra el
+flag por las sublistas. En `canales.json`, el canal se marca `"transcode": true`.
+
+### Verificado en vivo contra la app publicada
+
+| Canal | readyState | buffered | currentTime a los 40 s | imagen |
+|---|---|---|---|---|
+| Senal de prueba | 4 | 1 | 39.39 | si |
+| TVN | 4 | 1 | 39.43 | si |
+
+Reproduccion sostenida en tiempo real, no un arranque suelto. Captura del
+reproductor con imagen real de TVN incluida en la verificacion.
+
+### Costo, para que lo sepas
+
+Recodificar no es gratis:
+
+- **CPU**: ~1 a 5 s de funcion por cada segmento de 5 s. Entra justo.
+- **Ancho de banda**: ~2 MB por segmento a 480p, o sea ~1,4 GB por hora de
+  television. El plan Hobby de Vercel da 100 GB al mes: unas 70 horas.
+- Solo se gasta en los canales marcados `"transcode": true`. El resto pasa
+  derecho por el relay sin tocar CPU.
+
+Si queres bajar el consumo, `&h=360` en la URL del relay reduce resolucion y
+ancho de banda. El parametro ya esta soportado.
